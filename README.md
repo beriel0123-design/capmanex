@@ -6,7 +6,7 @@
 
 Aplikasi berjalan di peramban ponsel atau laptop, tanpa login dan tanpa memasang apa pun.
 
-![Halaman uji kas desa](gambar/uji-kas.png)
+![Halaman uji kas desa](uji-kas.png)
 
 ## Masalahnya
 
@@ -22,7 +22,7 @@ Banyak PLTS desa berhenti bukan karena kekurangan matahari, melainkan karena tid
 | Daftar belanja | Barang yang harus diganti sekarang, jumlah, syarat, harga, dan urutan saat kas terbatas |
 | Permintaan penawaran | Teks siap salin, kirim lewat WhatsApp, atau cetak |
 
-![Daftar belanja penggantian](gambar/daftar-belanja.png)
+![Daftar belanja penggantian](daftar-belanja.png)
 
 ## Cara memakai
 
@@ -47,11 +47,12 @@ Harga *inverter* belum termasuk PPN. Merek disebut sebagai pembanding harga, buk
 | Lokasi | Isi |
 |---|---|
 | `index.html` | Seluruh aplikasi dalam satu berkas |
-| `kode/` | Model simulasi Python dan C |
-| `kode/hasil/` | Data keluaran simulasi |
-| `gambar/` | Tangkapan layar |
+| `capmanex_plus.c`, `capmanex_model.py`, `plus.py` | Inti model simulasi |
+| `jalankan_*.py`, `cek.py`, `cek_aplikasi.js` | Program untuk menjalankan dan memeriksa hasil |
+| `ketidakpastian.csv`, `hasil/` | Data uji dan keluaran simulasi |
+| `uji-kas.png`, `daftar-belanja.png` | Tangkapan layar |
 
-Untuk menjalankan ulang simulasi, siapkan Python 3, `numpy`, `pandas`, dan `gcc`, lalu dari folder `kode`:
+Untuk menjalankan ulang simulasi, siapkan Python 3, `numpy`, `pandas`, dan `gcc`, lalu dari folder utama repositori:
 
 ```bash
 python jalankan_eksperimen.py   # hasil utama
