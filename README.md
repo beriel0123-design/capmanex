@@ -6,7 +6,7 @@
 
 Aplikasi berjalan di peramban ponsel atau laptop, tanpa login dan tanpa memasang apa pun.
 
-![Halaman uji kas desa](uji-kas.png)
+![Halaman depan aplikasi](uji-kas.png)
 
 ## Masalahnya
 
@@ -14,23 +14,27 @@ Banyak PLTS desa berhenti bukan karena kekurangan matahari, melainkan karena tid
 
 ## Yang bisa dilakukan
 
+Aplikasi dirancang untuk pengelola PLTS yang belum tentu memahami istilah teknis. Isinya sepuluh pertanyaan sehari-hari, satu pada setiap layar, dengan gambar dan petunjuk tempat mencari jawabannya.
+
 | Bagian | Hasilnya |
 |---|---|
-| Uji kas | Peluang layanan runtuh dalam 20 tahun dan iuran terendah yang aman |
-| Jadwal biaya | Perkiraan biaya penggantian setiap tahun |
-| Peringatan dini | Lampu merah, kuning, atau hijau dari buku kas, tanpa sensor |
-| Daftar belanja | Barang yang harus diganti sekarang, jumlah, syarat, harga, dan urutan saat kas terbatas |
-| Permintaan penawaran | Teks siap salin, kirim lewat WhatsApp, atau cetak |
+| Periksa kas | Lampu merah, kuning, atau hijau untuk kas 24 bulan ke depan |
+| Langkah berikutnya | Tindakan berurutan, termasuk iuran terendah yang aman |
+| Daftar belanja | Barang, jumlah, harga, kekurangan dana, dan pesan WhatsApp untuk toko |
+| Coba perbaikan | Perbandingan sebelum dan sesudah iuran atau cara kelola diubah |
+| Bagian teknisi | Peluang runtuh, RKK, jadwal biaya, pilihan *inverter*, dan sumber data |
+
+![Hasil pemeriksaan](hasil-periksa.png)
 
 ![Daftar belanja penggantian](daftar-belanja.png)
 
 ## Cara memakai
 
-1. Pilih contoh desa, atau isi jumlah keluarga, iuran, dan kapasitas panel.
-2. Baca peluang runtuhnya. Rancangan lulus bila angkanya paling banyak 10%.
-3. Di **Peringatan dini**, isi saldo kas, usia, dan jumlah komponen yang rusak.
-4. Di **Daftar belanja**, isi hasil pemeriksaan teknisi.
-5. Kirim permintaan penawaran ke minimal dua pemasok, lalu masukkan harga aslinya.
+1. Tekan **Mulai periksa**, atau **Lihat contoh desa** untuk mencoba tanpa mengisi apa pun.
+2. Jawab sepuluh pertanyaan. Bila tersedia, tekan **Saya tidak tahu** untuk memakai angka perkiraan.
+3. Baca warna hasilnya dan kerjakan langkah nomor satu lebih dulu.
+4. Kirim daftar belanja ke minimal dua toko.
+5. Bila ada teknisi, buka **Untuk teknisi dan pendamping**, lalu masukkan hasil ukur dan harga penawaran.
 
 ## Harga yang dipakai
 
@@ -50,7 +54,7 @@ Harga *inverter* belum termasuk PPN. Merek disebut sebagai pembanding harga, buk
 | `capmanex_plus.c`, `capmanex_model.py`, `plus.py` | Inti model simulasi |
 | `jalankan_*.py`, `cek.py`, `cek_aplikasi.js` | Program untuk menjalankan dan memeriksa hasil |
 | `ketidakpastian.csv`, `hasil/` | Data uji dan keluaran simulasi |
-| `uji-kas.png`, `daftar-belanja.png` | Tangkapan layar |
+| `uji-kas.png`, `hasil-periksa.png`, `daftar-belanja.png` | Tangkapan layar |
 
 Untuk menjalankan ulang simulasi, siapkan Python 3, `numpy`, `pandas`, dan `gcc`, lalu dari folder utama repositori:
 
