@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>CapManEx Energi Desa</title>
+<meta name="claude:search" content="Kalkulator uji solvabilitas PLTS desa. Pengguna mengisi jumlah keluarga, iuran, harga komponen, dan rancangan, lalu melihat peluang layanan runtuh dalam 20 tahun, iuran aman, jadwal dan biaya penggantian baterai serta inverter, lampu peringatan dini dari buku kas, dan panduan teknis penggantian. Tampilan putih, hijau, dan merah muda.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0f0d,#eef7f2);--mid:light-dark(#4c5651,#a9bab1);--line:light-dark(#0b0f0d,#5d7568);--em:light-dark(#00a86b,#00a86b);--pink:light-dark(#ffd6e0,#4a1f2c);--soft:light-dark(#eef3f0,#0d2419);--red:light-dark(#c4123f,#ff7d9b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Schibsted Grotesk',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800;letter-spacing:-.01em}h1{font-size:clamp(28px,4.4vw,44px)}h2{font-size:clamp(25px,3.4vw,36px)}h3{font-size:19px}
+p{margin:.5em 0;max-width:68ch}
+.w{max-width:1240px;margin:auto;padding:clamp(24px,4vw,52px) max(16px,3vw)}
+label{display:block;font-weight:600;font-size:14px}
+input,select{width:100%;height:44px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:4px;padding:0 10px}
+input[type=checkbox]{width:22px;height:22px;accent-color:#00a86b;flex:none}
+button{height:44px;padding:0 16px;font:inherit;font-weight:600;border:1.5px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.scroll{overflow-x:auto}small{font-size:13px;color:var(--mid)}
+table{border-collapse:collapse;width:100%}td,th{text-align:start;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mid)}}
+</style></head><body>
+<style>
+#top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+#isi{padding:clamp(20px,3vw,40px) max(16px,3vw)}#isi p{color:var(--mid)}
+#hasil{background:var(--em);color:#04140d;padding:clamp(20px,3vw,40px) max(16px,3vw);display:flex;flex-direction:column;gap:14px}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.c{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600}
+.pr{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#psi{font-size:clamp(72px,13vw,150px);font-weight:800;line-height:1.05;letter-spacing:-.04em}
+#kurva{flex:1;min-height:210px;position:relative;margin-top:6px}#kurva svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#kurva text{font-size:13px;fill:#04140d}
+#vonis{font-size:22px;font-weight:800;line-height:1.2}
+#lampu{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;max-width:520px}#lampu i{aspect-ratio:1;border-radius:50%;background:#04140d33}#lampu i.on{background:#fff}
+.k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border-top:1.5px solid #04140d;padding-top:14px;margin-top:auto}.k b{display:block;font-size:clamp(18px,2.4vw,26px);line-height:1.15}.k span{font-size:14px}
+@media(max-width:860px){#top{grid-template-columns:minmax(0,1fr)}#hasil{order:-1}}@media(max-width:480px){.k{grid-template-columns:1fr 1fr}}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+</style>
+<main><section id="top">
+<div id="isi"><h1>Apakah PLTS desa ini akan bertahan 20 tahun?</h1>
+<p>Isi data desa. Model mengulang 20 tahun ke depan ribuan kali, lalu menghitung seberapa sering listrik padam berkepanjangan karena uang gantinya tidak ada.</p>
+<div class="pr" id="preset"></div>
+<div class="f">
+<label>Jumlah keluarga<input id="N" type="number" min="20" max="3000"></label>
+<label>Iuran per keluarga per bulan (Rp)<input id="iuran" type="number" step="1000" min="0"></label>
+<label>Listrik per rumah per hari (Wh)<input id="wh" type="number" min="50"></label>
+<label>Kapasitas panel (kWp)<input id="kwp" type="number" min="1"></label>
+<label>Warga yang rutin membayar (%)<input id="k0" type="number" min="10" max="100"></label>
+<label>Biaya operasional per bulan (Rp)<input id="opex" type="number" step="100000" min="0"></label>
+<label>Jenis baterai<select id="kimia"><option value="lfp">Litium besi fosfat (LFP)</option><option value="la">Asam-timbal</option></select></label>
+<label>Garansi komponen (bulan)<input id="gar" type="number" min="0" max="120"></label>
+</div>
+<div class="f" style="gap:0 12px">
+<label class="c"><input type="checkbox" id="modular">Bisa diganti per modul</label>
+<label class="c"><input type="checkbox" id="batas">Ada pembatas beban</label>
+<label class="c"><input type="checkbox" id="lindung">Rekening terlindungi</label>
+<label class="c"><input type="checkbox" id="bantu">Bantuan pengisi kekurangan</label>
+</div>
+<details><summary>Harga dan kondisi lokasi</summary><div class="f">
+<label>Harga baterai per kWh (Rp)<input id="hb" type="number" step="10000"></label>
+<label>Elektronika daya per kWp (Rp)<input id="he" type="number" step="10000"></label>
+<label>Ongkos kirim dan pasang (%)<input id="log" type="number"></label>
+<label>Peluang rusak kena petir per tahun (%)<input id="petir" type="number" min="0" max="50"></label>
+</div><p><small>Harga bawaan mengikuti asumsi naskah. Ganti dengan penawaran pemasok setempat.</small></p></details></div>
+<div id="hasil" aria-live="polite"><div>Peluang layanan runtuh dalam 20 tahun</div><div id="psi">…</div><div id="vonis"></div>
+<div id="lampu" role="img" aria-label="Tahun listrik menyala dari 20 tahun"></div><div id="lampuT"></div><div id="kurva"><svg id="sv" role="img" aria-label="Peluang runtuh menurut besar iuran"></svg></div>
+<div class="k"><div><b id="aman">…</b><span>iuran terendah agar lulus uji (runtuh ≤10%)</span></div><div><b id="biaya">…</b><span>bantuan pemerintah per desa, 20 tahun</span></div><div><b id="harga">…</b><span>sekali ganti seluruh baterai dan elektronika</span></div></div></div>
+</section>
+<style>
+#ganti{background:var(--pink)}#bar{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;align-items:end;height:230px;margin-top:22px}#bar div{display:flex;flex-direction:column;justify-content:flex-end;height:100%}#bar u{display:block;background:var(--em)}#bar s{display:block;background:var(--ink)}#bar span{font-size:13px;text-align:center;padding-top:4px}
+.r{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:22px;margin-top:22px}.r b{font-size:27px;display:block;line-height:1.15}
+.kunci{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;margin-top:12px}.kunci i{display:inline-block;width:14px;height:14px;margin-inline-end:6px;vertical-align:-2px}
+@media(max-width:560px){#bar span:not(.g){visibility:hidden}}
+</style>
+<section id="ganti"><div class="w"><h2>Kapan uangnya dibutuhkan</h2><p>Rata-rata biaya penggantian yang harus dibayar desa setiap tahun jika semua yang rusak langsung diganti. Kerusakan dalam masa garansi tidak dihitung.</p>
+<div id="bar" role="img" aria-label="Biaya penggantian per tahun"></div><div class="kunci"><span><i style="background:var(--em)"></i>Baterai</span><span><i style="background:var(--ink)"></i>Elektronika daya</span></div><div class="r" id="ringkas"></div></div></section>
+<style>
+#cek .g2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:18px}#sinyal{padding:24px;border-radius:4px;background:var(--soft)}#sinyal.m{background:#c4123f;color:#fff}#sinyal.k1{background:#ffd21f;color:#0b0f0d}#sinyal.h{background:#00a86b;color:#04140d}#sinyal b{font-size:clamp(28px,4vw,42px);line-height:1.05;display:block}#sinyal p{margin:.7em 0 0}
+@media(max-width:800px){#cek .g2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="cek"><div class="w"><h2>Peringatan dini dari buku kas, tanpa sensor</h2><p>Rasio Kecukupan Kas membandingkan uang yang ada dan akan masuk selama 24 bulan dengan biaya ganti yang diperkirakan jatuh pada masa itu. Iuran, harga, dan rancangan diambil dari isian di atas.</p>
+<div class="g2"><div class="f" style="margin:0;align-content:start"><label>Saldo dana cadangan sekarang (Rp)<input id="saldo" type="number" step="1000000"></label><label>Warga yang membayar tahun ini (%)<input id="kk" type="number" min="0" max="100"></label><label>Usia baterai (tahun)<input id="ub" type="number" min="0" max="25" step=".5"></label><label>Usia elektronika daya (tahun)<input id="ue" type="number" min="0" max="25" step=".5"></label><label>Modul baterai rusak belum diganti<input id="rb" type="number" min="0" max="10"></label><label>Unit elektronika rusak belum diganti<input id="re" type="number" min="0" max="5"></label></div><div id="sinyal" aria-live="polite"></div></div>
+<p><small>Pada 500 kondisi desa simulasi yang tidak dipakai menyusun aturan, rasio di bawah 1 menangkap 99,5% kejadian runtuh dalam 24 bulan berikutnya, dengan 33% alarm palsu. Pada desa yang listriknya masih menyala penuh, angkanya 79% dan 12%. Aturan ini belum diuji dengan data lapangan.</small></p></div></section>
+<style>#tek{background:var(--soft)}#langkah{counter-reset:l;list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px}#langkah li{counter-increment:l;border-top:3px solid var(--em);padding-top:10px}#langkah li b{display:block}</style>
+<section id="tek"><div class="w"><h2>Bagian mana yang diganti</h2><div class="scroll"><table class="stack" style="margin-top:16px"><thead><tr><th>Bagian</th><th>Tanda perlu diperiksa atau diganti</th><th>Syarat saat membeli</th><th>Kisaran harga pasar</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p><small>Harga adalah harga toko di Indonesia pada 2024–2026, belum termasuk ongkos kirim dan pasang. Merek disebut sebagai contoh harga, bukan anjuran membeli. Selalu minta minimal dua penawaran.</small></p>
+<h3 style="margin-top:32px">Urutan kerja penggantian</h3><ol id="langkah"></ol><p><b>Keselamatan:</b> bank baterai tetap bertegangan walaupun panel dan beban sudah dimatikan. Pekerjaan listrik hanya dilakukan teknisi bersertifikat.</p></div></section>
+<footer><div class="w"><h3>Cara membaca hasil ini</h3><p>Runtuh berarti kapasitas layanan di bawah 50% selama enam bulan berturut-turut karena uang pengganti tidak cukup. Hasil berasal dari simulasi: umur komponen, peluang cacat, dan perilaku membayar masih memakai asumsi yang perlu diganti data lapangan. Inflasi dan bunga simpanan tidak dihitung. Gunakan sebagai alat penyaring, bukan pengganti studi kelayakan.</p><p>Dikembangkan untuk naskah CapManEx Energi Desa, NECSC 2026. Muhammad Beriel Ghaisan Azzaka, Universitas Gadjah Mada.</p></div></footer></main>
+<script id="model">
+// Model CapManEx: sama dengan capmanex_plus.c untuk satu desa. Dipakai di halaman dan di Web Worker.
+function gammaFn(z){const g=7,c=[.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];z-=1;let x=c[0];for(let i=1;i<9;i++)x+=c[i]/(z+i);const t=z+g+.5;return Math.sqrt(2*Math.PI)*Math.pow(t,z+.5)*Math.exp(-t)*x}
+function acak(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function siap(p){const lfp=p.kimia=='lfp',f=p.batas?1:.5;const kwh=p.N*p.wh/1000/.9/(lfp?.8:.5),x=1+p.log/100;
+ return{Cb:kwh*p.hb*x,Ce:p.kwp*p.he*x,Lb:(lfp?13:4)*f,Le:10*f,mb:p.modular?10:1,me:p.modular?5:1,bocor:p.lindung?.05:.3,kwh}}
+const eD=2/Math.pow(-Math.log(.95),2);
+function H(y,L){const e=L/gammaFn(4/3);return Math.sqrt(y/eD)+Math.pow(y/e,3)}
+function simulasi(p,n,seed){const s=siap(p),{mb,me}=s,M=mb+me,T=240,r=acak(seed),c0=s.Cb/mb,c1=s.Ce/me,k0=p.k0/100,pt=p.petir/1200;
+ const pf=[s.Lb,s.Le].map(L=>Float64Array.from({length:T+1},(_,a)=>1-Math.exp(H(a/12,L)-H((a+1)/12,L))));
+ let run=0,lay=0,luar=0;const age=new Int32Array(M),up=new Uint8Array(M),buy=new Uint8Array(M),fr=new Uint8Array(M);
+ for(let i=0;i<n;i++){age.fill(0);up.fill(1);buy.fill(0);fr.fill(0);let U=0,cnt=0,mati=false;
+  for(let t=0;t<T;t++){const petir=pt>0&&r()<pt;let nb=0,ne=0;
+   for(let j=0;j<M;j++){const b=j>=mb;if(buy[j]){age[j]=0;up[j]=1;buy[j]=0}
+    if(up[j]&&(r()<pf[b?1:0][age[j]]||(petir&&b))){up[j]=0;fr[j]=age[j]<p.gar?1:0}
+    age[j]++;if(up[j]){b?ne++:nb++}else if(fr[j])buy[j]=1}
+   const sv=Math.min(nb/mb,ne/me);lay+=sv;const net=p.iuran*p.N*k0*(.3+.7*sv)-p.opex;U+=net>0?net*(1-s.bocor):net;if(U<0)U=0;
+   for(let q=0;q<M;q++){const j=(q+mb)%M,c=j>=mb?c1:c0;if(!up[j]&&!buy[j]&&(U>=c-1e-6||(p.bantu&&p.k0>=80&&U>=c*.25-1e-6))){const b=U>=c-1e-6?c:U;U-=b;luar+=c-b;buy[j]=1}}
+   let un=false;for(let j=0;j<M;j++)if(!up[j]&&!buy[j])un=true;
+   if(sv<.5-1e-12&&un){if(++cnt>=6)mati=true}else cnt=0}
+  if(mati)run++}
+ return{psi:100*run/n,lay:lay/n/T,bantu:luar/n,...s}}
+function iuranAman(p,n){let lo=5e3,hi=3e5;if(simulasi({...p,iuran:hi},n,7).psi>10)return null;while(hi-lo>400){const m=(lo+hi)/2;simulasi({...p,iuran:m},n,7).psi<=10?hi=m:lo=m}return Math.ceil(hi/500)*500}
+function kurva(p,n){const mx=Math.max(60000,Math.ceil(p.iuran*1.6/1e4)*1e4),o=[];for(let i=0;i<=12;i++){const c=mx*i/12;o.push([c,simulasi({...p,iuran:c},n,3).psi])}return o}
+function rencana(p,n){const s=siap(p),r=acak(5),out=[];for(const[L,c,m]of[[s.Lb,s.Cb/s.mb,s.mb],[s.Le,s.Ce/s.me,s.me]]){const e=L/gammaFn(4/3),h=new Float64Array(20);let g=0;
+  for(let i=0;i<n;i++){let t=0;for(;;){const x=Math.min(eD*Math.log(1-r())**2,e*Math.cbrt(-Math.log(1-r())));t+=Math.max(x,1/24);if(t>=20)break;x*12<p.gar?g++:h[Math.floor(t)]++}}
+  out.push({unit:m,harga:c,th:Array.from(h,v=>v/n*m*c),jumlah:h.reduce((a,b)=>a+b,0)/n*m,garansi:g/n*m})}return out}
+function rkk(p,q){const s=siap(p),nb=Math.min(q.rb,s.mb),ne=Math.min(q.re,s.me),F=(u,L)=>{const a=Math.max(u,p.gar/12),b=u+2;return b>a?1-Math.exp(H(a,L)-H(b,L)):0};
+ const masuk=(p.iuran*p.N*q.kk/100-p.opex)*24*(1-s.bocor),keluar=s.Cb/s.mb*(nb+(s.mb-nb)*F(q.ub,s.Lb))+s.Ce/s.me*(ne+(s.me-ne)*F(q.ue,s.Le));return{ada:Math.max(0,q.saldo+masuk),keluar,r:Math.max(0,q.saldo+masuk)/keluar}}
+</script>
+<script>{
+const $=i=>document.getElementById(i),rp=v=>{const a=Math.abs(v);return a>=1e9?'Rp'+(v/1e9).toFixed(2).replace('.',',')+' miliar':a>=1e6?'Rp'+Math.round(v/1e6)+' juta':'Rp'+Math.round(v).toLocaleString('id-ID')},ko=(v,d=1)=>v.toFixed(d).replace('.',',');
+const LFP=2948160,LA=2026860,EL=2487510,F=['N','iuran','wh','kwp','k0','opex','gar','hb','he','log','petir'],B=['modular','batas','lindung','bantu'],Q=['saldo','kk','ub','ue','rb','re'];
+const dasar={N:400,iuran:35000,wh:350,kwp:150,k0:90,opex:5e6,kimia:'lfp',gar:24,modular:true,batas:true,lindung:true,bantu:false,hb:LFP,he:EL,log:20,petir:0};
+const P={'Batu Bingkung, rancangan lama':{...dasar,iuran:25000,kimia:'la',hb:LA,gar:0,modular:false,batas:false,lindung:false},'Paket dan garansi':dasar,'Usulan lengkap':{...dasar,bantu:true}};
+const cek0={saldo:120e6,kk:90,ub:6,ue:6,rb:0,re:0};
+const isi=o=>{for(const k of F)if(k in o)$(k).value=o[k];for(const k of B)$(k).checked=!!o[k];$('kimia').value=o.kimia};
+const baca=()=>{const o={kimia:$('kimia').value};for(const k of F)o[k]=Math.max(0,+$(k).value||0);o.N=Math.max(1,o.N);for(const k of B)o[k]=$(k).checked;return o};
+$('preset').innerHTML=Object.keys(P).map(k=>`<button type="button" aria-pressed="false">${k}</button>`).join('');
+const tekan=()=>{const s=JSON.stringify(baca());[...$('preset').children].forEach(b=>b.setAttribute('aria-pressed',s===JSON.stringify({kimia:P[b.textContent].kimia,...Object.fromEntries(F.map(k=>[k,P[b.textContent][k]])),...Object.fromEntries(B.map(k=>[k,!!P[b.textContent][k]]))})))};
+let W=null,no=0;try{W=new Worker(URL.createObjectURL(new Blob([$('model').textContent+';onmessage=e=>{const{p,no}=e.data;postMessage({no,h:simulasi(p,12000,11)});postMessage({no,a:iuranAman(p,3000)});postMessage({no,kv:kurva(p,1500)})}'],{type:'text/javascript'})));W.onmessage=e=>{if(e.data.no===no)tampil(e.data)};W.onerror=()=>{W=null;hitung()}}catch(e){W=null}
+let KV=null;function gambar(){if(!KV)return;const e=$('sv'),w=e.clientWidth,h=e.clientHeight,mx=KV[12][0],L=44,X=c=>L+c/mx*(w-L-10),Y=v=>18+(100-v)/100*(h-58),p=baca(),c=Math.min(p.iuran,mx);let j=Math.min(11,Math.floor(c/mx*12)),f=c/mx*12-j,v=KV[j][1]*(1-f)+KV[j+1][1]*f;
+ e.innerHTML=`<path d="M${KV.map(q=>X(q[0])+' '+Y(q[1])).join('L')}" fill="none" stroke="#04140d" stroke-width="3.5" stroke-linejoin="round"/><path d="M${L} ${Y(10)}H${w-10}" stroke="#04140d" stroke-dasharray="5 5"/><path d="M${L} ${Y(0)}H${w-10}" stroke="#04140d"/><text x="${w-10}" y="${Y(10)-6}" text-anchor="end">batas lulus 10%</text>${[0,50,100].map(q=>`<text x="${L-8}" y="${Y(q)+4}" text-anchor="end">${q}%</text>`).join('')}${[0,.5,1].map(q=>`<text x="${X(q*mx)}" y="${Y(0)+18}" text-anchor="${q?q<1?'middle':'end':'start'}">Rp${Math.round(q*mx).toLocaleString('id-ID')}</text>`).join('')}<text x="${L+(w-L)/2}" y="${Y(0)+36}" text-anchor="middle">Iuran per keluarga per bulan</text><circle cx="${X(c)}" cy="${Y(v)}" r="8" fill="#fff" stroke="#04140d" stroke-width="3"/>`}
+const ro=new ResizeObserver(gambar);ro.observe($('sv'));
+function tampil(d){const p=baca();if(d.h){const h=d.h,v=h.psi;$('psi').textContent=v<.1?'<0,1%':v>99.9?'100%':ko(v)+'%';$('vonis').textContent=v<=10?'Lulus uji solvabilitas.':v<=50?'Belum lulus. Rancangan atau iurannya perlu diperbaiki.':'Tidak lulus. Listrik hampir pasti padam berkepanjangan jika kondisi ini dibiarkan.';
+  if(p.bantu&&p.k0<80)$('vonis').textContent+=' Bantuan tidak cair karena warga yang membayar di bawah 80%.';
+  const y=h.lay*20;$('lampu').innerHTML=Array.from({length:20},(_,i)=>`<i class="${i<Math.round(y)?'on':''}"></i>`).join('');$('lampuT').textContent=`Listrik menyala setara ${ko(y)} dari 20 tahun.`;$('biaya').textContent=p.bantu?rp(h.bantu):'Rp0';$('harga').textContent=rp(h.Cb+h.Ce)}
+ if(d.kv){KV=d.kv;gambar()}
+ if('a'in d)$('aman').textContent=d.a?'Rp'+d.a.toLocaleString('id-ID'):'Di atas Rp300.000'}
+function hitung(){const p=baca();no++;tekan();$('aman').textContent='…';if(W)W.postMessage({p,no});else{const m=no;setTimeout(()=>{if(m!==no)return;tampil({h:simulasi(p,4000,11)});tampil({a:iuranAman(p,1000)});tampil({kv:kurva(p,800)})},30)}
+ const r=rencana(p,6000),t=r[0].th.map((v,i)=>v+r[1].th[i]),mx=Math.max(...t)||1;$('bar').innerHTML=t.map((v,i)=>`<div title="Tahun ${i+1}: ${rp(v)}"><u style="height:${r[0].th[i]/mx*84}%"></u><s style="height:${r[1].th[i]/mx*84}%"></s><span class="${(i+1)%5?'':'g'}">${i+1}</span></div>`).join('');
+ const tot=t.reduce((a,b)=>a+b,0);$('ringkas').innerHTML=[[rp(tot),'perkiraan biaya ganti selama 20 tahun'],[rp(tot/240/p.N),'per keluarga per bulan, belum termasuk operasional'],[ko(r[0].jumlah)+' × '+rp(r[0].harga),p.modular?'modul baterai diganti dari 10 modul':'penggantian seluruh bank baterai'],[ko(r[1].jumlah)+' × '+rp(r[1].harga),p.modular?'unit elektronika diganti dari 5 unit':'penggantian seluruh elektronika']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');sinyal()}
+function sinyal(){const p=baca(),q={};for(const k of Q)q[k]=Math.max(0,+$(k).value||0);const x=rkk(p,q),z=x.r<1?['m','Merah: uang tidak akan cukup','Minta pendampingan sekarang, pesan komponen yang paling tua, dan ajukan bantuan sebelum padam.']:x.r<1.5?['k1','Kuning: pas-pasan','Tagih tunggakan dan mulai kumpulkan penawaran harga.']:['h','Hijau: uang masih cukup','Lanjutkan menabung dan periksa lagi tahun depan.'];
+ const s=$('sinyal');s.className=z[0];s.innerHTML=`<div>Rasio Kecukupan Kas ${ko(Math.min(x.r,99),2)}</div><b>${z[1]}</b><p>Uang tersedia dalam 24 bulan ${rp(x.ada)}. Perkiraan biaya ganti ${rp(x.keluar)}.</p><p>${z[2]}</p>`}
+$('tb').innerHTML=[['Modul baterai LFP','Selisih tegangan antarsel di atas 5% tanpa beban, suhu antarsel berbeda lebih dari 3°C saat diisi, badan menggembung, atau kapasitas tersisa di bawah 70–80%.','LFP 48 atau 51,2 V, ada BMS dan komunikasi CAN atau RS485 yang cocok dengan inverter, dapat diparalel, garansi minimal 24 bulan.','Sekitar Rp16,8 juta per modul 48 V 100 Ah (4,8 kWh). Contoh: Cubebatt.'],['Inverter baterai','Kode gangguan berulang setelah dinyalakan ulang, keluaran gagal saat uji pembebanan, atau kipas dan modul daya rusak.','Bisa bekerja tanpa jaringan PLN, tiga fase, dapat diparalel, suku cadang tersedia di Indonesia, garansi lima tahun.','Rp48–60 juta per unit 12 kW tiga fase. Contoh: Deye. Ukuran 8 kW: Growatt Rp28–35 juta, Luxpower Rp32–40 juta.'],['Pembatas beban rumah','Jatah harian tidak kembali tiap 24 jam, relai tidak memutus, atau segel rusak.','Batas energi harian bisa disetel, ada peringatan sebelum habis, tahan kecurangan.','Rp0,6–1 juta per rumah.'],['Pelindung surja dan pembumian','Indikator tidak lagi hijau, atau hambatan pembumian di atas 5 ohm untuk peralatan dan 1 ohm untuk penangkal petir.','Terpasang di sisi DC dan AC, dan semua bertemu di satu terminal pembumian utama.','Minta penawaran setempat.']].map(r=>'<tr>'+r.map((c,i)=>`<td data-l="${['Bagian','Tanda','Syarat','Harga'][i]}">${i?c:'<b>'+c+'</b>'}</td>`).join('')+'</tr>').join('');
+$('langkah').innerHTML=[['Pastikan bagian yang rusak','Ukur tegangan tiap sel, suhu, dan kode gangguan. Jangan mengganti satu bank hanya karena satu modul rusak.'],['Cek garansi','Bila masih dalam masa garansi, kirim klaim dan foto nomor seri sebelum membeli.'],['Minta dua penawaran','Samakan tegangan, kapasitas, dan protokol komunikasi dengan sistem lama.'],['Matikan dengan urut','Putuskan beban, inverter, panel, lalu pemutus bank baterai. Pasang tanda sedang dikerjakan.'],['Ganti dan samakan','Samakan tegangan modul baru dan lama sebelum diparalel. Kencangkan terminal sesuai buku manual.'],['Uji dan catat','Uji pengisian, beban puncak, dan proteksi. Catat tanggal pasang agar peringatan dini tetap tepat.'],['Tarik barang bekas','Serahkan baterai bekas kepada pemasok atau pengelola limbah berizin, jangan ditimbun di desa.']].map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('');
+let tm;const simpan=()=>{try{localStorage.setItem('capmanex1',JSON.stringify({p:baca(),q:Object.fromEntries(Q.map(k=>[k,$(k).value]))}))}catch(e){}};
+$('isi').addEventListener('input',e=>{if(e.target.id==='kimia')$('hb').value=e.target.value=='lfp'?LFP:LA;clearTimeout(tm);tm=setTimeout(()=>{hitung();simpan()},350)});
+$('cek').addEventListener('input',()=>{sinyal();simpan()});
+$('preset').addEventListener('click',e=>{const b=e.target.closest('button');if(b){isi(P[b.textContent]);hitung();simpan()}});
+const mulai=d=>{let s=d;if(!s||!s.p)try{s=JSON.parse(localStorage.getItem('capmanex1'))}catch(e){}isi({...dasar,...(s&&s.p)});for(const k of Q)$(k).value=s&&s.q&&s.q[k]!=null?s.q[k]:cek0[k];hitung()};
+const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>({p:baca(),q:Object.fromEntries(Q.map(k=>[k,$(k).value]))}));
+if(hot&&hot.ready)hot.ready(mulai);else mulai(hot&&hot.data);
+}</script></body></html>
