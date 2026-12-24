@@ -25,6 +25,8 @@ Halaman depan menyediakan dua pilihan: mengenal PLTS komunal lebih dulu, atau la
 | 3. Daftar belanja | Barang, jumlah, harga, urutan pembelian, dan pesan WhatsApp untuk pemasok |
 | 4. Panduan kerja | Urutan penggantian yang aman dan sumber harga |
 
+**[Kartu Sehat PLTS](kartu-sehat-plts.pdf)** adalah versi kertasnya: operator mencatat tiap bulan, pengelola menentukan warna tiap 3 bulan, dan teknisi memeriksa tiap semester.
+
 Hasil uji dapat dicetak sebagai berita acara satu halaman, disalin sebagai ringkasan musyawarah, atau dibagikan sebagai tautan.
 
 ![Uji kelayakan](uji-kas.png)
@@ -68,6 +70,7 @@ Harga *inverter* belum termasuk PPN. Merek disebut sebagai pembanding harga, buk
 | `capmanex_plus.c`, `capmanex_model.py`, `plus.py` | Inti model simulasi |
 | `jalankan_*.py`, `cek.py`, `cek_aplikasi.js` | Program untuk menjalankan dan memeriksa hasil |
 | `ketidakpastian.csv`, `hasil/` | Data uji dan keluaran simulasi |
+| `kartu-sehat-plts.pdf` | Kartu pemantauan siap cetak, halaman 1 kosong dan halaman 2 contoh isian |
 | `halaman-depan.png`, `kenali-plts.png`, `uji-kas.png`, `daftar-belanja.png` | Tangkapan layar |
 
 Untuk menjalankan ulang simulasi, siapkan Python 3, `numpy`, `pandas`, dan `gcc`, lalu dari folder utama repositori:
@@ -78,6 +81,7 @@ python jalankan_tambahan.py     # hasil tambahan
 python jalankan_harga.py        # pengaruh harga toko dan rencana ganti
 python jalankan_parang.py       # uji Pulau Parang
 python jalankan_peringatan.py   # uji peringatan dini
+python jalankan_kartu.py          # uji kartu dan riwayat iuran Pulau Parang
 node cek_aplikasi.js            # pencocokan aplikasi dengan program utama
 ```
 
