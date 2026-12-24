@@ -8,7 +8,7 @@ Aplikasi berjalan di peramban ponsel atau laptop, tanpa login dan tanpa memasang
 
 ![Halaman depan](halaman-depan.png)
 
-*Foto: PLTS di Pulau Ende, NTT, oleh Selisik (2021), [Wikimedia Commons](https://commons.wikimedia.org/wiki/Special:Redirect/page/108529677), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.id), dipotong.*
+*Foto: baterai dan panel PLTS Pulau Ende, NTT, oleh Selisik ([2019](https://commons.wikimedia.org/wiki/Special:Redirect/page/108530362), [2021](https://commons.wikimedia.org/wiki/Special:Redirect/page/108529677)), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.id); panel surya di Oksibil, Papua, oleh [Kementerian ESDM](https://commons.wikimedia.org/wiki/Special:Redirect/page/110999596), domain publik. Melalui Wikimedia Commons, dipotong.*
 
 ## Masalahnya
 
