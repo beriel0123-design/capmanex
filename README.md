@@ -6,7 +6,9 @@
 
 Aplikasi berjalan di peramban ponsel atau laptop, tanpa login dan tanpa memasang apa pun.
 
-![Halaman depan aplikasi](uji-kas.png)
+![Halaman depan](halaman-depan.png)
+
+*Foto: PLTS di Pulau Ende, NTT, oleh Selisik (2021), [Wikimedia Commons](https://commons.wikimedia.org/wiki/Special:Redirect/page/108529677), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.id), dipotong.*
 
 ## Masalahnya
 
@@ -14,27 +16,39 @@ Banyak PLTS desa berhenti bukan karena kekurangan matahari, melainkan karena tid
 
 ## Yang bisa dilakukan
 
-Aplikasi dirancang untuk pengelola PLTS yang belum tentu memahami istilah teknis. Isinya sepuluh pertanyaan sehari-hari, satu pada setiap layar, dengan gambar dan petunjuk tempat mencari jawabannya.
+Halaman depan menyediakan dua pilihan: mengenal PLTS komunal lebih dulu, atau langsung menghitung dalam empat langkah.
 
-| Bagian | Hasilnya |
+| Langkah | Hasilnya |
 |---|---|
-| Periksa kas | Lampu merah, kuning, atau hijau untuk kas 24 bulan ke depan |
-| Langkah berikutnya | Tindakan berurutan, termasuk iuran terendah yang aman |
-| Daftar belanja | Barang, jumlah, harga, kekurangan dana, dan pesan WhatsApp untuk toko |
-| Coba perbaikan | Perbandingan sebelum dan sesudah iuran atau cara kelola diubah |
-| Bagian teknisi | Peluang runtuh, RKK, jadwal biaya, pilihan *inverter*, dan sumber data |
+| 1. Uji kelayakan | Peluang layanan runtuh dalam 20 tahun, iuran terendah yang aman, saran perbaikan, dan jadwal biaya |
+| 2. Kesehatan kas | Status merah, kuning, atau hijau untuk 24 bulan ke depan, tanpa sensor |
+| 3. Daftar belanja | Barang, jumlah, harga, urutan pembelian, dan pesan WhatsApp untuk pemasok |
+| 4. Panduan kerja | Urutan penggantian yang aman dan sumber harga |
 
-![Hasil pemeriksaan](hasil-periksa.png)
+Hasil uji dapat dicetak sebagai berita acara satu halaman, disalin sebagai ringkasan musyawarah, atau dibagikan sebagai tautan.
+
+![Uji kelayakan](uji-kas.png)
 
 ![Daftar belanja penggantian](daftar-belanja.png)
 
+![Kenali PLTS komunal](kenali-plts.png)
+
+## Contoh desa yang tersedia
+
+| Desa | Peran dalam naskah |
+|---|---|
+| Batu Bingkung, Selayar | Kasus acuan untuk menyusun model |
+| Buhung Pitue, Pulau Parang, dan Muara Enggelam | Uji model terhadap kejadian nyata |
+
+Saldo, usia, dan kerusakan alat pada langkah 2 dan 3 untuk desa-desa tersebut adalah ilustrasi.
+
 ## Cara memakai
 
-1. Tekan **Mulai periksa**, atau **Lihat contoh desa** untuk mencoba tanpa mengisi apa pun.
-2. Jawab sepuluh pertanyaan. Bila tersedia, tekan **Saya tidak tahu** untuk memakai angka perkiraan.
-3. Baca warna hasilnya dan kerjakan langkah nomor satu lebih dulu.
-4. Kirim daftar belanja ke minimal dua toko.
-5. Bila ada teknisi, buka **Untuk teknisi dan pendamping**, lalu masukkan hasil ukur dan harga penawaran.
+1. Pilih desa contoh, atau pilih **Isi data desa baru**.
+2. Geser jumlah keluarga dan iuran, lalu nyalakan paket perlindungan.
+3. Rancangan lulus bila peluang runtuhnya paling banyak 10%. Bila belum, ikuti saran perbaikannya.
+4. Lanjutkan ke kesehatan kas dan daftar belanja.
+5. Cetak berita acaranya untuk musyawarah desa.
 
 ## Harga yang dipakai
 
@@ -54,7 +68,7 @@ Harga *inverter* belum termasuk PPN. Merek disebut sebagai pembanding harga, buk
 | `capmanex_plus.c`, `capmanex_model.py`, `plus.py` | Inti model simulasi |
 | `jalankan_*.py`, `cek.py`, `cek_aplikasi.js` | Program untuk menjalankan dan memeriksa hasil |
 | `ketidakpastian.csv`, `hasil/` | Data uji dan keluaran simulasi |
-| `uji-kas.png`, `hasil-periksa.png`, `daftar-belanja.png` | Tangkapan layar |
+| `halaman-depan.png`, `kenali-plts.png`, `uji-kas.png`, `daftar-belanja.png` | Tangkapan layar |
 
 Untuk menjalankan ulang simulasi, siapkan Python 3, `numpy`, `pandas`, dan `gcc`, lalu dari folder utama repositori:
 
